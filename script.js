@@ -1,31 +1,49 @@
-document.getElementById('saveBtn').addEventListener('click', function() {
-    // Obter as respostas
-    const atividadeFisica = document.getElementById('atividade-fisica').value;
-    const frutasBebidas = document.getElementById('frutas-bebidas').value;
-    const relacaoAtividade = document.getElementById('relacao-atividade').value;
-    const padroesSono = document.getElementById('padrões-sono').value;
+google.charts.load('current', {packages: ['corechart', 'table']});
 
-    // Salvar no localStorage
-    localStorage.setItem('atividade_fisica', atividadeFisica);
-    localStorage.setItem('frutas_bebidas', frutasBebidas);
-    localStorage.setItem('relacao_atividade', relacaoAtividade);
-    localStorage.setItem('padroes_sono', padroesSono);
+function drawCharts() {
+    const queryString = encodeURIComponent('SELECT A, B, C, D, E');
+    const query = new google.visualization.Query('https://docs.google.com/spreadsheets/d/e/2PACX-1vResfZtKfATsuGT-EgsyFoPaezv8XxIBx_PRpQRd-U3-uyIG2bQzA_-zmp9QEUhz2S6361yOTzsf6h9/pub?gid=373547015&single=true&output=csv&query=' + queryString);
 
-    alert('Respostas salvas com sucesso!');
+    query.send(function(response) {
+        if (response.isError()) {
+            alert('Erro ao consultar os dados da planilha');
+            return;
+        }
+
+        const data = response.getDataTable();
+
+        // Gráfico de Frequência de Atividade Física
+        const chart1 = new google.visualization.BarChart(document.getElementById('chart1'));
+        chart1.draw(data, {
+            title: 'Frequência de Atividade Física',
+            hAxis: {title: 'Participantes'},
+            vAxis: {title: 'Frequência (dias por semana)'}
+        });
+
+        // Gráfico de Consumo de Bebidas Açucaradas
+        const chart2 = new google.visualization.PieChart(document.getElementById('chart2'));
+        chart2.draw(data, {
+            title: 'Consumo de Bebidas Açucaradas por Semana',
+            slices: {
+                0: {offset: 0.1},
+                1: {offset: 0.1},
+                2: {offset: 0.1}
+            }
+        });
+
+        // Tabela de dados
+        const table = new google.visualization.Table(document.getElementById('table_div'));
+        table.draw(data, {showRowNumber: true, width: '100%', height: '100%'});
+    });
+}
+
+google.charts.setOnLoadCallback(drawCharts);
+
+// Filtros
+document.getElementById('age-group').addEventListener('change', function() {
+    drawCharts();
 });
 
-// Carregar respostas salvas (se houver)
-window.onload = function() {
-    if (localStorage.getItem('atividade_fisica')) {
-        document.getElementById('atividade-fisica').value = localStorage.getItem('atividade_fisica');
-    }
-    if (localStorage.getItem('frutas_bebidas')) {
-        document.getElementById('frutas-bebidas').value = localStorage.getItem('frutas_bebidas');
-    }
-    if (localStorage.getItem('relacao_atividade')) {
-        document.getElementById('relacao-atividade').value = localStorage.getItem('relacao_atividade');
-    }
-    if (localStorage.getItem('padroes_sono')) {
-        document.getElementById('padrões-sono').value = localStorage.getItem('padroes_sono');
-    }
-};
+document.getElementById('gender').addEventListener('change', function() {
+    drawCharts();
+});

@@ -1,67 +1,97 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+/* Estilos gerais */
 body {
     font-family: Arial, sans-serif;
-    line-height: 1.6;
-    background-color: #f4f4f4;
-    color: #333;
-    padding: 20px;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
 }
 
 header {
     text-align: center;
-    margin-bottom: 20px;
-}
-
-h1 {
-    font-size: 2em;
-}
-
-main {
-    max-width: 800px;
-    margin: 0 auto;
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-h2 {
-    font-size: 1.4em;
-    margin-bottom: 10px;
-}
-
-textarea {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 20px;
-    border-radius: 4px;
-    border: 1px solid #ddd;
-    font-size: 1em;
-    resize: vertical;
-}
-
-button {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    background-color: #4CAF50;
+    background-color: #3e4a59;
     color: white;
-    font-size: 1.2em;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+    padding: 20px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-button:hover {
-    background-color: #45a049;
+header h1 {
+    font-size: 2.5em;
+}
+
+header p {
+    font-size: 1.2em;
+}
+
+/* Contêiner de filtros */
+.filters {
+    text-align: center;
+    margin: 20px;
+}
+
+.filters label {
+    font-size: 1.1em;
+    margin-right: 10px;
+}
+
+.filters select {
+    padding: 8px;
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    margin-right: 20px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.charts-container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+#chart1, #chart2, #table_div {
+    margin-bottom: 40px;
+}
+
+/* Tabela */
+.google-visualization-table td {
+    padding: 12px;
+    text-align: center;
 }
 
 footer {
     text-align: center;
-    margin-top: 30px;
+    background-color: #3e4a59;
+    color: white;
+    padding: 10px;
+    margin-top: 40px;
+}
+
+footer p {
+    font-size: 1em;
+}
+
+/* Responsividade */
+@media screen and (max-width: 768px) {
+    .charts-container {
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    #chart1, #chart2, #table_div {
+        width: 100%;
+    }
+
+    .filters {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .filters select {
+        width: 80%;
+        margin-bottom: 10px;
+    }
 }

@@ -4,42 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Análise de Hábitos de Saúde e Bem-Estar</title>
-    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
     <header>
         <h1>Análise de Hábitos de Saúde e Bem-Estar</h1>
-        <p>Pesquisa realizada em outubro de 2025.</p>
+        <p>Explore os dados sobre a frequência de atividades físicas, consumo de alimentos saudáveis e padrões de sono.</p>
     </header>
 
-    <main>
-        <section class="question">
-            <h2>1. Qual é a frequência de atividade física entre os participantes?</h2>
-            <textarea id="atividade-fisica" rows="4" placeholder="Digite sua resposta..."></textarea>
-        </section>
+    <div class="filters">
+        <label for="age-group">Escolha a Faixa Etária:</label>
+        <select id="age-group">
+            <option value="todos">Todos</option>
+            <option value="18-25">18-25</option>
+            <option value="26-35">26-35</option>
+            <option value="36-45">36-45</option>
+            <option value="46+">46+</option>
+        </select>
 
-        <section class="question">
-            <h2>2. Qual é o consumo de frutas e bebidas açucaradas semanalmente?</h2>
-            <textarea id="frutas-bebidas" rows="4" placeholder="Digite sua resposta..."></textarea>
-        </section>
+        <label for="gender">Escolha o Gênero:</label>
+        <select id="gender">
+            <option value="todos">Todos</option>
+            <option value="masculino">Masculino</option>
+            <option value="feminino">Feminino</option>
+        </select>
+    </div>
 
-        <section class="question">
-            <h2>3. Existe uma relação entre a prática de atividade física e o consumo de alimentos saudáveis?</h2>
-            <textarea id="relacao-atividade" rows="4" placeholder="Digite sua resposta..."></textarea>
-        </section>
-
-        <section class="question">
-            <h2>4. Como variam os padrões de sono e o tempo de tela entre os participantes?</h2>
-            <textarea id="padrões-sono" rows="4" placeholder="Digite sua resposta..."></textarea>
-        </section>
-        
-        <button id="saveBtn">Salvar Respostas</button>
-    </main>
+    <div class="charts-container">
+        <div id="chart1"></div> <!-- Gráfico de Atividade Física -->
+        <div id="chart2"></div> <!-- Gráfico de Bebidas Açucaradas -->
+        <div id="table_div"></div> <!-- Tabela com os dados -->
+    </div>
 
     <footer>
-        <p>Projeto realizado como parte da análise de dados de hábitos de saúde.</p>
+        <p>&copy; 2025 Todos os direitos reservados.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script type="text/javascript" src="script.js"></script>
 </body>
 </html>
